@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTEL BRIEF — Darbyon AI Agency | ArkData</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --surface: #111114;
+    --surface-2: #18181c;
+    --border: #222228;
+    --border-accent: #2a2a32;
+    --text: #e8e8ec;
+    --text-dim: #8888a0;
+    --text-muted: #55556a;
+    --accent: #00e5a0;
+    --accent-dim: #00e5a033;
+    --warn: #ff6b4a;
+    --warn-dim: #ff6b4a22;
+    --blue: #4d8eff;
+    --blue-dim: #4d8eff22;
+    --gold: #ffc44d;
+    --gold-dim: #ffc44d22;
+    --grade-a: #00e5a0;
+    --mono: 'DM Mono', monospace;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Manrope', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* --- HEADER / CLASSIFICATION BANNER --- */
+  .classification-bar {
+    background: var(--accent);
+    color: var(--bg);
+    text-align: center;
+    padding: 6px 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .header-left h1 {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .header-left h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .header-left .subtitle {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+
+  .header-meta {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 2;
+    min-width: 200px;
+  }
+
+  .header-meta span {
+    color: var(--text-dim);
+  }
+
+  /* --- CONTAINER --- */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  /* --- SECTION --- */
+  section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  p { color: var(--text-dim); max-width: 720px; }
+  p + p { margin-top: 12px; }
+
+  /* --- EXECUTIVE SUMMARY --- */
+  .exec-summary {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .exec-text { font-size: 17px; line-height: 1.7; }
+
+  .company-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .company-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--blue));
+  }
+
+  .company-card .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .company-card .value {
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .company-card .value:last-child { margin-bottom: 0; }
+
+  /* --- GRADE CARD --- */
+  .grade-section {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .grade-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-dim);
+    position: relative;
+  }
+
+  .grade-circle .grade {
+    font-family: var(--serif);
+    font-size: 72px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .grade-circle .grade-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .grade-breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .grade-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .grade-item .gi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .grade-item .gi-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .grade-item .gi-score {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .grade-item .gi-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .grade-item .gi-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  .grade-item .gi-notes {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* --- STATS ROW --- */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 32px 0;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 20%; right: 20%;
+    height: 2px;
+    border-radius: 1px;
+  }
+
+  .stat-card:nth-child(1)::after { background: var(--accent); }
+  .stat-card:nth-child(2)::after { background: var(--blue); }
+  .stat-card:nth-child(3)::after { background: var(--gold); }
+  .stat-card:nth-child(4)::after { background: var(--warn); }
+
+  .stat-card .stat-value {
+    font-family: var(--serif);
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-card:nth-child(1) .stat-value { color: var(--accent); }
+  .stat-card:nth-child(2) .stat-value { color: var(--blue); }
+  .stat-card:nth-child(3) .stat-value { color: var(--gold); }
+  .stat-card:nth-child(4) .stat-value { color: var(--warn); }
+
+  .stat-card .stat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* --- CAPABILITIES TABLE --- */
+  .cap-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  .cap-table th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .cap-table td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    vertical-align: top;
+  }
+
+  .cap-table td:first-child {
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .cap-table td:nth-child(2) {
+    color: var(--text-dim);
+  }
+
+  .cap-table td:nth-child(3) {
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .tag-green { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent); }
+  .tag-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue); }
+  .tag-gold { background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold); }
+  .tag-red { background: var(--warn-dim); color: var(--warn); border: 1px solid var(--warn); }
+
+  /* --- PRICING COMPARISON --- */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 28px;
+    position: relative;
+  }
+
+  .price-card.featured {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, var(--accent-dim) 0%, var(--surface) 40%);
+  }
+
+  .price-card .tier {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .price-card .price {
+    font-family: var(--serif);
+    font-size: 36px;
+    margin-bottom: 4px;
+  }
+
+  .price-card .price-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .price-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .price-card li {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .price-card li::before {
+    content: '>';
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 11px;
+  }
+
+  /* --- RECREATE SECTION --- */
+  .recreate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .recreate-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .recreate-card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .recreate-card h4 .num {
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .recreate-card .desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    padding-left: 32px;
+  }
+
+  .recreate-card .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-left: 32px;
+  }
+
+  .tool-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-accent);
+    border-radius: 4px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+  }
+
+  /* --- BOTTOM LINE --- */
+  .bottom-line {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--accent-dim) 100%);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 40px;
+    margin: 48px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bottom-line::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .bottom-line h2 {
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-size: 28px;
+  }
+
+  .bottom-line p {
+    font-size: 16px;
+    color: var(--text);
+    max-width: 800px;
+    line-height: 1.7;
+  }
+
+  .cost-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .cost-item {
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+  }
+
+  .cost-item .cost-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .cost-item .cost-value {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--accent);
+  }
+
+  .cost-item .cost-note {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* --- FOOTER --- */
+  .footer {
+    padding: 32px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 900px) {
+    .header, .container { padding-left: 24px; padding-right: 24px; }
+    .footer { padding: 24px; }
+    .exec-summary { grid-template-columns: 1fr; }
+    .grade-section { grid-template-columns: 1fr; }
+    .grade-breakdown { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .recreate-grid { grid-template-columns: 1fr; }
+    .cost-summary { grid-template-columns: 1fr; }
+    .header-left h1 { font-size: 36px; }
+    .header-meta { text-align: left; }
+  }
+
+  /* --- ANIMATIONS --- */
+  @media (prefers-reduced-motion: no-preference) {
+    .stat-card, .grade-item, .price-card, .recreate-card, .company-card {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; }
+    .grade-item:nth-child(1) { animation-delay: 0.1s; }
+    .grade-item:nth-child(2) { animation-delay: 0.2s; }
+    .grade-item:nth-child(3) { animation-delay: 0.3s; }
+    .grade-item:nth-child(4) { animation-delay: 0.4s; }
+    .price-card:nth-child(1) { animation-delay: 0.1s; }
+    .price-card:nth-child(2) { animation-delay: 0.2s; }
+    .price-card:nth-child(3) { animation-delay: 0.3s; }
+    .recreate-card:nth-child(odd) { animation-delay: 0.1s; }
+    .recreate-card:nth-child(even) { animation-delay: 0.2s; }
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="classification-bar">Competitive Intelligence &mdash; Internal Use Only</div>
+
+<header class="header">
+  <div class="header-left">
+    <h1>Darbyon <em>Dissected</em></h1>
+    <div class="subtitle">AI Creative Agency &bull; Competitive Analysis &amp; Replication Roadmap</div>
+  </div>
+  <div class="header-meta">
+    <span>Date:</span> April 14, 2026<br>
+    <span>Analyst:</span> ShawOpsBot<br>
+    <span>Source:</span> darbyon.com<br>
+    <span>Classification:</span> INTERNAL
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section>
+    <div class="section-label">01 &mdash; Executive Summary</div>
+    <div class="exec-summary">
+      <div>
+        <h2>French AI agency selling creative volume at premium prices</h2>
+        <div class="exec-text">
+          <p>Darbyon (legal entity: <strong>New Jade SAS</strong>, Paris) is an AI-powered creative production agency targeting D2C and luxury e-commerce brands. Founded by Lo&iuml;s Henry and Joseph Repain, they won "Young Agency of the Year 2025" by positioning at the intersection of Meta's algorithm-hungry ad systems and AI-generated creative at scale.</p>
+          <p>Their core thesis: Meta's Andromeda algorithm rewards <strong>more creative variants</strong>. Darbyon uses AI tooling to produce 10x the creative volume at a fraction of traditional agency cost, driving down customer acquisition costs by ~35% for brands spending $50K+/mo on paid social.</p>
+          <p>They serve 150+ clients including L'Or&eacute;al, Mercedes-Benz, Baccarat, and Zadig &amp; Voltaire. Their sweet spot is luxury/premium D2C brands with significant ad budgets who need high-volume creative iteration.</p>
+        </div>
+      </div>
+      <div class="company-card">
+        <div class="label">Legal Entity</div>
+        <div class="value">New Jade SAS &bull; &euro;1,000 capital</div>
+        <div class="label">Registration</div>
+        <div class="value">RCS Paris 947 846 416</div>
+        <div class="label">HQ</div>
+        <div class="value">35 Avenue de Saxe, 75007 Paris</div>
+        <div class="label">Leadership</div>
+        <div class="value">Lo&iuml;s Henry (President/Media)<br>Joseph Repain (Creative/GenAI)<br>Duo Lin (Creative/GenAI)</div>
+        <div class="label">Tech Stack</div>
+        <div class="value">Webflow &bull; GSAP &bull; Meta API &bull; Google Pmax</div>
+        <div class="label">Founded</div>
+        <div class="value">~2023 &bull; 150+ clients in 2 years</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLAIMED METRICS -->
+  <section>
+    <div class="section-label">02 &mdash; Their Claimed Metrics</div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value">150K</div>
+        <div class="stat-label">Creatives / Year</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">98%</div>
+        <div class="stat-label">Client Retention (3mo)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">4x</div>
+        <div class="stat-label">Volume vs. Trad. Agency</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">-35%</div>
+        <div class="stat-label">Avg nCAC Improvement</div>
+      </div>
+    </div>
+    <p style="font-size:13px; color: var(--text-muted); font-family: var(--mono);">* Self-reported. $80M+ in annual client media spend managed across platforms. Claims not independently verified.</p>
+  </section>
+
+  <!-- LANDING PAGE GRADE -->
+  <section>
+    <div class="section-label">03 &mdash; Landing Page Grade</div>
+    <div class="grade-section">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div class="grade-circle">
+          <div class="grade">A-</div>
+          <div class="grade-sub">Overall</div>
+        </div>
+        <p style="font-size:12px;text-align:center;color:var(--text-muted)">darbyon.com/d2c-brands-offer</p>
+      </div>
+      <div class="grade-breakdown">
+        <div class="grade-item">
+          <div class="gi-header">
+            <span class="gi-label">Visual Design</span>
+            <span class="gi-score" style="color:var(--accent)">9.2/10</span>
+          </div>
+          <div class="gi-bar"><div class="gi-fill" style="width:92%;background:var(--accent)"></div></div>
+          <div class="gi-notes">Dark luxury aesthetic. GSAP mouse-tracking gradients on headlines. Animated counters, marquee client logos, smooth scroll triggers. Premium feel that matches their positioning. Very polished.</div>
+        </div>
+        <div class="grade-item">
+          <div class="gi-header">
+            <span class="gi-label">Copy &amp; Messaging</span>
+            <span class="gi-score" style="color:var(--accent)">8.8/10</span>
+          </div>
+          <div class="gi-bar"><div class="gi-fill" style="width:88%;background:var(--accent)"></div></div>
+          <div class="gi-notes">Clear value prop tied to Meta's Andromeda era. "More, faster, better, cheaper" is simple and effective. Strong social proof with named clients. Good use of specific metrics (-35% nCAC).</div>
+        </div>
+        <div class="grade-item">
+          <div class="gi-header">
+            <span class="gi-label">Conversion Architecture</span>
+            <span class="gi-score" style="color:var(--blue)">8.0/10</span>
+          </div>
+          <div class="gi-bar"><div class="gi-fill" style="width:80%;background:var(--blue)"></div></div>
+          <div class="gi-notes">Transparent pricing (unusual for agencies, builds trust). Multiple CTAs. FAQ section handles objections. Money-back guarantee lowers friction. Missing: live chat, case study deep links, ROI calculator.</div>
+        </div>
+        <div class="grade-item">
+          <div class="gi-header">
+            <span class="gi-label">Technical Execution</span>
+            <span class="gi-score" style="color:var(--blue)">7.5/10</span>
+          </div>
+          <div class="gi-bar"><div class="gi-fill" style="width:75%;background:var(--blue)"></div></div>
+          <div class="gi-notes">Built on Webflow (fast for a small team). GSAP + ScrollTrigger + SplitText animations. Respects prefers-reduced-motion. Could be tighter on performance &mdash; lots of JS for a landing page.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES MATRIX -->
+  <section>
+    <div class="section-label">04 &mdash; Capabilities Matrix</div>
+    <h2>What they actually deliver</h2>
+    <table class="cap-table">
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Details</th>
+          <th>Complexity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Static Ad Creatives</td>
+          <td>AI-generated display ads for Meta, Google, Pinterest. Branded templates + AI variation. Bulk production at 10-25/week.</td>
+          <td><span class="tag tag-green">Low</span></td>
+        </tr>
+        <tr>
+          <td>Video Ad Production</td>
+          <td>Short-form video ads for Meta Reels, TikTok, Stories. AI-assisted editing, motion graphics, UGC-style content.</td>
+          <td><span class="tag tag-gold">Medium</span></td>
+        </tr>
+        <tr>
+          <td>GIF &amp; Animated Content</td>
+          <td>Animated display ads and social content. Lightweight motion for feeds and stories.</td>
+          <td><span class="tag tag-green">Low</span></td>
+        </tr>
+        <tr>
+          <td>Creative Strategy</td>
+          <td>Briefing, concept development, audience-matched creative direction. Optional add-on for clients.</td>
+          <td><span class="tag tag-gold">Medium</span></td>
+        </tr>
+        <tr>
+          <td>Meta Media Buying</td>
+          <td>10% of media budget model. Advantage+ and Andromeda optimization. Creative-performance feedback loop.</td>
+          <td><span class="tag tag-red">High</span></td>
+        </tr>
+        <tr>
+          <td>Multi-Platform Distribution</td>
+          <td>Adapting creatives for Meta, Google, TikTok, Pinterest. Format/dimension variants from single concept.</td>
+          <td><span class="tag tag-green">Low</span></td>
+        </tr>
+        <tr>
+          <td>Email &amp; Web Content</td>
+          <td>Brand-aligned email creatives and website content. Extension of ad creative language.</td>
+          <td><span class="tag tag-green">Low</span></td>
+        </tr>
+        <tr>
+          <td>Social Organic</td>
+          <td>Organic social content production. Community management. Viral activation playbooks.</td>
+          <td><span class="tag tag-gold">Medium</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PRICING ANALYSIS -->
+  <section>
+    <div class="section-label">05 &mdash; Their Pricing</div>
+    <h2>Premium positioning, volume-based tiers</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="tier">Basic</div>
+        <div class="price">$4,900<span style="font-size:16px;color:var(--text-dim)">/mo</span></div>
+        <div class="price-sub">Min. $50K-$200K/mo ad spend</div>
+        <ul>
+          <li>10 creatives per week</li>
+          <li>2-day revision turnaround</li>
+          <li>Static + video + GIF</li>
+          <li>3-day delivery after brief</li>
+          <li>Money-back guarantee (1 week)</li>
+          <li>No contract / no commitment</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <div class="tier">Scaling</div>
+        <div class="price">$9,900<span style="font-size:16px;color:var(--text-dim)">/mo</span></div>
+        <div class="price-sub">Min. $200K+/mo ad spend</div>
+        <ul>
+          <li>25 creatives per week</li>
+          <li>1-day revision turnaround</li>
+          <li>All content types</li>
+          <li>Priority support</li>
+          <li>Money-back guarantee (1 week)</li>
+          <li>No contract / no commitment</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="tier">Custom + Media</div>
+        <div class="price" style="font-size:28px">Negotiable</div>
+        <div class="price-sub">+ 10% of media budget (capped)</div>
+        <ul>
+          <li>Bulk discount on creatives</li>
+          <li>Full creative strategy</li>
+          <li>Media buying (Meta/Google)</li>
+          <li>Dedicated team</li>
+          <li>Custom briefs &amp; SLAs</li>
+          <li>Volume caps on % fee</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:20px; font-size:14px;"><strong style="color:var(--gold)">Margin analysis:</strong> At $4,900/mo for 40 creatives (10/wk), that's ~$122/creative. With AI tooling, actual production cost is likely $15-30/creative (prompt engineering + QA + account management). <strong>~75-85% gross margin.</strong></p>
+  </section>
+
+  <!-- REPLICATION ROADMAP -->
+  <section>
+    <div class="section-label">06 &mdash; Replication Roadmap</div>
+    <h2>What it takes to build this in-house</h2>
+    <p style="margin-bottom:24px;">Darbyon's moat is thin &mdash; it's <strong>positioning + process + client trust</strong>, not proprietary technology. The underlying AI tools are commercially available. Here's the build:</p>
+    <div class="recreate-grid">
+      <div class="recreate-card">
+        <h4><span class="num">1</span> AI Creative Pipeline</h4>
+        <div class="desc">Automated creative generation using commercial AI APIs. Brand template system with voice/style locking. Prompt library per client. Batch generation with human QA layer.</div>
+        <div class="tools">
+          <span class="tool-tag">Midjourney API</span>
+          <span class="tool-tag">DALL-E 3</span>
+          <span class="tool-tag">Flux Pro</span>
+          <span class="tool-tag">Runway ML</span>
+          <span class="tool-tag">Kling</span>
+          <span class="tool-tag">ComfyUI</span>
+        </div>
+      </div>
+      <div class="recreate-card">
+        <h4><span class="num">2</span> Creative Brief Intake</h4>
+        <div class="desc">Client-facing portal for submitting briefs, brand assets, approvals. Template library with drag-and-drop. Auto-generate creative variants from a single brief.</div>
+        <div class="tools">
+          <span class="tool-tag">Custom Portal</span>
+          <span class="tool-tag">Airtable/Notion API</span>
+          <span class="tool-tag">Zapier</span>
+          <span class="tool-tag">Claude API</span>
+        </div>
+      </div>
+      <div class="recreate-card">
+        <h4><span class="num">3</span> Multi-Format Renderer</h4>
+        <div class="desc">Auto-resize and reformat creatives for every platform (Meta, Google, TikTok, Pinterest). Single concept &rarr; 8-12 format variants automatically.</div>
+        <div class="tools">
+          <span class="tool-tag">Sharp/Canvas API</span>
+          <span class="tool-tag">FFmpeg</span>
+          <span class="tool-tag">Bannerbear</span>
+          <span class="tool-tag">Creatomate</span>
+        </div>
+      </div>
+      <div class="recreate-card">
+        <h4><span class="num">4</span> Video Production</h4>
+        <div class="desc">AI video generation for short-form ads. Automated b-roll, text overlays, transitions. UGC-style content from scripts. This is the hardest piece to automate fully.</div>
+        <div class="tools">
+          <span class="tool-tag">Runway Gen-3</span>
+          <span class="tool-tag">Kling 2.0</span>
+          <span class="tool-tag">HeyGen</span>
+          <span class="tool-tag">Captions AI</span>
+          <span class="tool-tag">CapCut API</span>
+        </div>
+      </div>
+      <div class="recreate-card">
+        <h4><span class="num">5</span> Performance Feedback Loop</h4>
+        <div class="desc">Pull creative performance data from Meta/Google APIs. Auto-identify winning patterns. Feed back into generation prompts. This is what makes the system improve over time.</div>
+        <div class="tools">
+          <span class="tool-tag">Meta Marketing API</span>
+          <span class="tool-tag">Google Ads API</span>
+          <span class="tool-tag">Custom Analytics</span>
+          <span class="tool-tag">Claude/GPT Analysis</span>
+        </div>
+      </div>
+      <div class="recreate-card">
+        <h4><span class="num">6</span> Client Delivery &amp; Ops</h4>
+        <div class="desc">Asset management, revision workflows, approval chains, client comms. The unglamorous but essential operational layer that makes it a service, not a tool.</div>
+        <div class="tools">
+          <span class="tool-tag">Frame.io</span>
+          <span class="tool-tag">Slack/Telegram</span>
+          <span class="tool-tag">Custom Dashboard</span>
+          <span class="tool-tag">Asset CDN</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM LINE -->
+  <section style="border:none; padding-bottom:0;">
+    <div class="section-label">07 &mdash; The Bottom Line</div>
+    <div class="bottom-line">
+      <h2>Highly replicable. The opportunity is real.</h2>
+      <p>Darbyon proves the market exists: D2C brands will pay $5-10K/mo for AI-powered creative production. Their moat is brand positioning and client relationships, not technology. With our existing ArkData intent data + ListMagic infrastructure, we could offer a <strong>vertical stack</strong>: identify high-intent prospects (ArkData) &rarr; auto-generate personalized ad creatives &rarr; deploy across channels. That's something Darbyon can't do.</p>
+      <div class="cost-summary">
+        <div class="cost-item">
+          <div class="cost-label">Build Cost (MVP)</div>
+          <div class="cost-value">$8-12K</div>
+          <div class="cost-note">Pipeline + portal + basic automation</div>
+        </div>
+        <div class="cost-item">
+          <div class="cost-label">Timeline to First Client</div>
+          <div class="cost-value">4-6 wks</div>
+          <div class="cost-note">MVP with manual QA, iterate from there</div>
+        </div>
+        <div class="cost-item">
+          <div class="cost-label">Revenue per Client</div>
+          <div class="cost-value">$3-8K/mo</div>
+          <div class="cost-note">Undercut Darbyon, bundle with data</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div>ArkData Intelligence &bull; Prepared by ShawOpsBot</div>
+  <div>Confidential &mdash; Do not distribute</div>
+</footer>
+
+</body>
+</html>
